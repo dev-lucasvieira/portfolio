@@ -560,6 +560,7 @@ footer{
 
   #star-1{top:26%; left:30%;}
   #star-2{top:70%; left:66%;}
+  #star-3{top:24%; left:76%;}
 
   .project-detail{padding:26px 22px;}
   .project-detail-head h3{font-size:22px;}
@@ -627,7 +628,7 @@ footer{
   <section id="projetos">
     <div class="eyebrow">Projetos</div>
     <h2 class="reveal">Mapa estelar</h2>
-    <p class="lede reveal">Dois pontos catalogados até agora. Novos projetos entram nesta constelação conforme forem nascendo.</p>
+    <p class="lede reveal">Três projetos catalogados nesta constelação — cada um representa uma ideia transformada em código.</p>
 
     <div class="constellation reveal" id="constellation">
       <svg id="constellation-lines"></svg>
@@ -642,6 +643,11 @@ footer{
         <div class="star-cat">TDS-02</div>
         <div class="star-name">Trilha ADS</div>
       </div>
+      <div class="star-node" id="star-3" style="top:22%; left:78%;" tabindex="0" role="button" aria-expanded="false">
+        <div class="star-dot"></div>
+        <div class="star-cat">PMPE-03</div>
+        <div class="star-name">Trilha PMPE</div>
+      </div>
     </div>
 
     <div class="project-detail" id="detail-star-1">
@@ -655,6 +661,18 @@ footer{
       </div>
       <a href="https://hrs-resenha.onrender.com" target="_blank" rel="noopener" class="btn btn-primary">Acessar projeto ↗</a>
       <a href="https://github.com/dev-lucasvieira" target="_blank" rel="noopener" class="btn btn-ghost">Ver no GitHub ↗</a>
+    </div>
+
+    <div class="project-detail" id="detail-star-3">
+      <div class="project-detail-head">
+        <h3>Trilha PMPE</h3>
+        <span class="project-cat-tag">CATÁLOGO PMPE-03</span>
+      </div>
+      <p>Plataforma independente de apoio à preparação para o concurso de Soldado da Polícia Militar de Pernambuco. Reúne trilha de estudos por disciplina, resumos, questões, simulados, biblioteca de materiais e acompanhamento do progresso, com interface responsiva e recursos para continuar estudando.</p>
+      <div class="tech-tags">
+        <span>JavaScript</span><span>HTML</span><span>CSS</span><span>Supabase</span><span>Vercel</span>
+      </div>
+      <a href="https://github.com/dev-lucasvieira/Trilha-PMPE" target="_blank" rel="noopener" class="btn btn-primary">Acessar repositório ↗</a>
     </div>
 
     <div class="project-detail" id="detail-star-2">
@@ -763,6 +781,7 @@ function drawConstellation(){
   const svg = document.getElementById('constellation-lines');
   const s1 = document.getElementById('star-1');
   const s2 = document.getElementById('star-2');
+  const s3 = document.getElementById('star-3');
   const rect = container.getBoundingClientRect();
 
   const p1 = s1.getBoundingClientRect();
@@ -770,10 +789,13 @@ function drawConstellation(){
 
   const x1 = p1.left - rect.left + p1.width/2;
   const y1 = p1.top - rect.top + 7;
+  const p3 = s3.getBoundingClientRect();
   const x2 = p2.left - rect.left + p2.width/2;
   const y2 = p2.top - rect.top + 7;
+  const x3 = p3.left - rect.left + p3.width/2;
+  const y3 = p3.top - rect.top + 7;
 
-  svg.innerHTML = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
+  svg.innerHTML = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" /><line x1="${x2}" y1="${y2}" x2="${x3}" y2="${y3}" /><line x1="${x3}" y1="${y3}" x2="${x1}" y2="${y1}" />`;
 
   // decorative stars (static positions, seeded)
   if(!container.dataset.decorated){
@@ -814,7 +836,7 @@ function toggleProject(nodeId, detailId, opts){
   }
 }
 
-['star-1','star-2'].forEach(id=>{
+['star-1','star-2','star-3'].forEach(id=>{
   const el = document.getElementById(id);
   el.addEventListener('click', ()=>toggleProject(id, 'detail-'+id));
   el.addEventListener('keydown', (e)=>{
